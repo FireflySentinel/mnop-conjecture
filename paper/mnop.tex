@@ -5,6 +5,8 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \usepackage{amsmath,amssymb,amsthm,amscd,mathtools}
 \usepackage{cite,enumitem,needspace}
 \usepackage{thm-restate}
@@ -30,6 +32,7 @@
 \Crefname{proposition}{Proposition}{Propositions}
 \Crefname{corollary}{Corollary}{Corollaries}
 \Crefname{example}{Example}{Examples}
+\Crefname{figure}{Figure}{Figures}
 
 \newcommand{\C}{\mathbb C}
 \newcommand{\Q}{\mathbb Q}
@@ -159,7 +162,7 @@ We use Pardon's theorem on generators of the Grothendieck group of one-cycles~\c
 
 We show that the \emph{class of the insertions} can always be moved to the open locus where every \(k_i\) is nonnegative. A generic almost complex structure excludes negative Chern number curves, but the families in the Grothendieck group must be holomorphic. We choose local projections to the complex line and approximate a generic perturbation by integrable structures near the supports of the cycles. The approximation can depend on the support. We use a Thom class to impose this dependence and an estimate for the projected area to control the error.
 
-There is a second difficulty with using open threefolds. The morphism taking a subscheme to its one-cycle need not be proper, since an isolated point can leave every compact subset. We expand the reciprocal in~\eqref{eq:quotient} using ordered lists of point schemes. Near any point off the curve we can interchange the local pieces of the subschemes independently of their labels elsewhere. A finite counting identity then cancels all configurations containing an off-curve point. Carrying this out on sheaves gives a class supported on the curve locus to which one can apply virtual integration.
+There is a second difficulty with using open threefolds. The morphism taking a subscheme to its one-cycle need not be proper, since an isolated point can leave every compact subset. We expand the reciprocal in~\eqref{eq:quotient} using ordered lists of point schemes. Near any point off the curve we can interchange the local pieces of the subschemes independently of their labels elsewhere. An alternating sum cancels every configuration with a point outside the curve. At the level of sheaves this gives a class supported on the configurations with all their points on the curve. We can then apply virtual integration.
 
 \Cref{sec:cycles} introduces the cycle groups and identifies the primary classes. We move these classes in \Cref{sec:moving} and prove the cancellation for configurations of points in \Cref{sec:labels}. After establishing compactness and constructing the virtual classes for analytic families in \Cref{sec:ideals,sec:virtual}, we define the reduced invariant in \Cref{sec:reduced}. In \Cref{sec:local} we evaluate it on local curves and prove \Cref{thm:main}.
 
@@ -171,7 +174,7 @@ Let \(U\to B\) be a separated holomorphic submersion of relative dimension three
  \left\{\xi=\sum_i m_i C_i\in Z_d(U/B):
        \int_{C_i}c_1(TU_{\pi(\xi)})\ge0 \text{ for every }i\right\}.
 \]
-Here the \(C_i\) are distinct irreducible curves and \(m_i>0\). Following Pardon, we call these cycles \emph{semi-Fano}. A nearby component specializes, after passage to a subsequence, to a nonempty effective sum of components of the limiting cycle. This explains the openness of the condition.
+Here the \(C_i\) are distinct irreducible curves and \(m_i>0\). Following Pardon~\cite[\S 2.1]{Pardon}, we call these cycles \emph{semi-Fano}. A nearby component specializes, after passage to a subsequence, to a nonempty effective sum of components of the limiting cycle. This explains the openness of the condition.
 
 We use rational coefficients for sheaves and cohomology unless otherwise indicated. For a locally compact base \(B\) let \(\omega_B\) denote its topological dualizing complex. We use the groups
 \[
@@ -477,7 +480,46 @@ Thus, in the coefficient of \(q^n\) of the reduced series, we have one distingui
 Suppose two distinct points off the curve each carry length one and there are no further point schemes on the curve. The two points can both have label \(0\). With one additional label there are three assignments using that label, and with two additional labels there are two assignments using both. The alternating sum is \(1-3+2=0\). At a single point of length two, there are two separate possibilities. A length-two scheme with just one label gives \(1-1=0\). Two length-one schemes with different labels at the same point give \(-1+1=0\). In particular, two labels at one point must remain distinct when its pieces are reassigned.
 \end{example}
 
-The three cases in \Cref{ex:two} illustrate why both the positions and the individual lengths matter. We retain these data in a configuration space over which the map from the moduli of subschemes will be proper.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,line width=.45pt,
+  piece/.style={circle,draw,inner sep=0pt,outer sep=0pt,minimum size=4.3mm,fill=white},
+  point/.style={below=3.1pt,inner sep=1pt}]
+  \node at (1,.63) {\(h=0\)};
+  \node at (5,.63) {\(h=1\)};
+  \node at (9.55,.63) {\(h=2\)};
+  \node at (13.1,.63) {Alternating sum};
+  \draw (0,.27) -- (14.65,.27);
+  \foreach \pos/\la/\lb in {1/0/0,3.3/0/1,5/1/0,6.7/1/1,8.7/1/2,10.4/2/1}{
+    \begin{scope}[shift={(\pos,0)}]
+      \foreach \dx/\lab/\ptname in {-.33/\la/x,.33/\lb/y}{
+        \draw (\dx,-.65) -- (\dx,-.15) node[piece] {\(\lab\)};
+        \fill (\dx,-.65) circle (1.2pt) node[point] {\(\ptname\)};
+      }
+    \end{scope}
+  }
+  \node at (13.1,-.46) {\(1-3+2=0\)};
+  \foreach \pos/\lab in {1/0,5/1}{
+    \draw (\pos,-2) -- (\pos,-1.5) node[piece,double,double distance=.85pt] {\(\lab\)};
+    \fill (\pos,-2) circle (1.2pt) node[point] {\(x\)};
+  }
+  \node at (9.55,-1.81) {\(\varnothing\)};
+  \node at (13.1,-1.81) {\(1-1=0\)};
+  \node at (1,-3.16) {\(\varnothing\)};
+  \foreach \pos/\la/\lb in {5/0/1,9.55/1/2}{
+    \begin{scope}[shift={(\pos,0)}]
+      \draw (0,-3.35) -- (-.33,-2.85) node[piece] {\(\la\)};
+      \draw (0,-3.35) -- ( .33,-2.85) node[piece] {\(\lb\)};
+      \fill (0,-3.35) circle (1.2pt) node[point] {\(x\)};
+    \end{scope}
+  }
+  \node at (13.1,-3.16) {\(-1+1=0\)};
+\end{tikzpicture}
+\caption{The labelings in \Cref{ex:two}. Each circle gives the label of a piece. A double circle denotes one piece of length two. The points \(x\) and \(y\) are distinct. In the last row the two pieces at \(x\) have an unordered pair of distinct labels. The symbol \(\varnothing\) indicates that no labeling is possible.}
+\label{fig:labels}
+\end{figure}
+
+As \Cref{fig:labels} illustrates, both the positions and the individual lengths matter. We retain these data in a configuration space over which the map from the moduli of subschemes will be proper.
 
 \subsection{Configurations and changes of labels}
 
@@ -855,7 +897,7 @@ Choose the lower bound \(L\) in \Cref{lem:compact} on the closure of \(Z\), decr
 \]
 of subspaces in the same fiber, with \(\dim C_0\le1\). Supports for different labels may meet. These are open subsets of fiber products of relative Douady spaces. Put \(D_0=\coprod_{\bn}D_{\bn}\).
 
-There is a continuous map \(b_0:D_0\to A_0\). For \(C_0\) record the length cycle of its isolated points outside \(|\xi(C_0)|\), filling the balance up to \(n_0-L\) with copies of \(*\). The balance is nonnegative since the remainder after deleting those points has Euler characteristic at least \(L\). For a point scheme take its length cycle in \(P\). Continuity follows by separating the points away from the curve into small neighborhoods as in \Cref{sec:ideals}. All remaining points approaching the curve go to \(*\). The map is proper. Indeed, over a compact set of configurations the off-curve points stay in a compact subset by properness of the quotient defining \(P\) and of the finite symmetric quotients. The curve supports also stay in a compact set. Apply \Cref{lem:compact} to each label.
+There is a continuous map \(b_0:D_0\to A_0\). For \(C_0\) record each isolated point outside \(|\xi(C_0)|\) with its length as multiplicity. Add copies of \(*\) to obtain total degree \(n_0-L\). This is possible since removing the isolated points leaves a subscheme of Euler characteristic at least \(L\). For a point scheme take its length cycle in \(P\). Continuity follows by separating the points away from the curve into small neighborhoods as in \Cref{sec:ideals}. All remaining points approaching the curve go to \(*\). The map is proper. Indeed, over a compact set of configurations the points outside the curve stay in a compact subset by properness of the quotient defining \(P\) and of the finite symmetric quotients. The curve supports also stay in a compact set. Apply \Cref{lem:compact} to each label.
 
 \begin{lemma}\label{lem:action}
 The groupoid \(A_1\rightrightarrows A_0\) acts on \(D_0\) over \(b_0\) by analytic local isomorphisms. Its action groupoid has nerve \(D_\bullet\) with proper maps
@@ -868,12 +910,12 @@ where any vertex can be used to form the fiber product. The squares for all simp
 \begin{proof}
 Choose disjoint open sets around the finitely many points outside the curve, and a further open set disjoint from them containing the whole curve. Split every subscheme among these open sets. In each piece apply the specified matching of labels and for each new label take the disjoint union of its pieces. The piece of \(C_0\) on the curve, including its embedded points, stays with label \(0\). Its Euler characteristic is \(L\) plus the multiplicity of that label at \(*\). For the empty cycle the multiplicity there is \(-L\), and the corresponding piece is empty.
 
-The result is independent of the neighborhoods. For nearby families the splittings are into open and closed subfamilies, each proper and flat with locally constant Euler characteristic. In particular a point separating from the curve inside the curve neighborhood follows the matching on that neighborhood. The same splitting and reunion on universal families therefore give inverse analytic morphisms on neighborhoods of the two objects. Composition is the action on the common refinement, so the formula for the nerve holds at every vertex. The analytic structure on each \(D_l\) comes from its local isomorphisms to \(D_0\). Properness and the cartesian assertion follow from the fiber product description.
+The result is independent of the neighborhoods. For nearby families the splittings are into open and closed subfamilies, each proper and flat with locally constant Euler characteristic. In particular a point separating from the curve inside the curve neighborhood follows the matching on that neighborhood. Applying the decomposition and its inverse, disjoint union, to the universal families gives inverse analytic morphisms on neighborhoods of the two objects. Composition is the action on the common refinement, so the formula for the nerve holds at every vertex. The analytic structure on each \(D_l\) comes from its local isomorphisms to \(D_0\). Properness and the cartesian assertion follow from the fiber product description.
 \end{proof}
 
 Denote the analytic quotient stack by \(\mathfrak D=[D_0/D_1]\) and its structure morphism by \(f:\mathfrak D\to B\). This is a Deligne--Mumford morphism since the groupoid is étale. Its diagonal need not be proper. By \Cref{prop:pot}, the obstruction theory descends and the virtual trace \(v_{\mathfrak D}\) of~\eqref{eq:virtualtrace} is defined in the possibly nonseparated setting of~\cite[Appendix~A]{Pardon}.
 
-\subsection{The trace with support on the curve locus}
+\subsection{The trace with support on the image of the section}
 
 Let \(r:Y\to B\) be the projection and \(\cK\) the complex in~\eqref{eq:nerve}. There is a natural composite
 \begin{equation}\label{eq:descent}
@@ -881,8 +923,8 @@ Let \(r:Y\to B\) be the projection and \(\cK\) the complex in~\eqref{eq:nerve}. 
  \left|[l]\longmapsto R(r r_l b_l)_!\Q_{D_l}\right|
  \xrightarrow{\ \sim\ } Rf_!\Q_{\mathfrak D}.
 \end{equation}
-The bars denote derived realization, with the \(l\)-th term placed in homological degree \(l\). The first map is induced by the proper units
-\(\Q_{A_l}\to Rb_{l*}\Q_{D_l}=Rb_{l!}\Q_{D_l}\). We explain the compatibility needed to realize them simultaneously.
+The bars denote derived realization, with the \(l\)-th term placed in homological degree \(l\). The first map is induced by the units of the adjunctions \(b_l^*\dashv Rb_{l*}\), evaluated on \(\Q_{A_l}\). Since \(b_l\) is proper, these are maps
+\(\Q_{A_l}\to Rb_{l*}\Q_{D_l}=Rb_{l!}\Q_{D_l}\). We explain their compatibility with the face maps.
 
 Take an injective resolution \(\mathcal J^\bullet\) of \(\Q\) on the étale site of \(\mathfrak D\) and pull it back to resolutions \(\mathcal J_l^\bullet\) on \(D_l\). They remain injective resolutions because étale pullback has an exact left adjoint, pushforward with proper supports. For each simplicial operator \(\theta:A_l\to A_k\), the cartesian square of \Cref{lem:action} gives the following isomorphism of ordinary complexes of sheaves.
 \[
@@ -900,7 +942,7 @@ Locally where \(\theta\) is a homeomorphism this is the same restriction on both
 \]
 commute with the traces for all simplicial operators. These traces compose by summation with finite support over the sheets. The functor \(r_{l!}\) is exact, being extension by zero followed by pushforward under a proper finite-to-one map. Realizing and applying \(Rr_!\) gives the first arrow of~\eqref{eq:descent}.
 
-For the second arrow, the augmented complex on \(\mathfrak D\) given by the proper-support pushforwards along \(D_l\to\mathfrak D\) resolves \(\Q_{\mathfrak D}\). After pulling back to \(D_0\) one has a chosen lift, and inserting it at the beginning gives a contracting homotopy. Now \(Rf_!\), as a left adjoint, commutes with realization. In degree zero the augmentation is the étale trace from the atlas.
+For the second arrow, the augmented complex on \(\mathfrak D\) given by pushforwards with proper supports along \(D_l\to\mathfrak D\) resolves \(\Q_{\mathfrak D}\). After pulling back to \(D_0\) one has a chosen lift, and inserting it at the beginning gives a contracting homotopy. Now \(Rf_!\), as a left adjoint, commutes with realization. In degree zero the augmentation is the étale trace from the atlas.
 
 The desired morphism~\eqref{eq:goaltrace} is
 \begin{equation}\label{eq:reducedtrace}
@@ -922,7 +964,7 @@ For an open embedding \(U'\subset U\), write \(k:Z'\hookrightarrow Z\) for the o
 \[
  j_!j^*i_*\Q_Z=i_*k_!\Q_{Z'}.
 \]
-Use a common lower bound. Applying \(j_!j^*\) to the factorization in \Cref{lem:cancel} and then the counit gives extension by zero along \(k\) on the source and extension by zero on each configuration space on the target. All the subschemes over \(Y'\) lie in \(U'\), so the corresponding squares in~\eqref{eq:descent} are cartesian. The proper units commute with this counit by base change, and the virtual trace restricts by~\eqref{eq:etaletrace}. Thus the trace for \(U'\) is obtained by precomposing the original trace with compactly supported pushforward from \(Z'\). The same proof gives restriction to a smaller \(Z\).
+Use a common lower bound. Applying \(j_!j^*\) to the factorization in \Cref{lem:cancel} and then the counit gives extension by zero along \(k\) on the source and extension by zero on each configuration space on the target. All the subschemes over \(Y'\) lie in \(U'\), so the corresponding squares in~\eqref{eq:descent} are cartesian. By base change, the units for \(b_l^*\dashv Rb_{l*}\) commute with this counit, and the virtual trace restricts by~\eqref{eq:etaletrace}. Thus the trace for \(U'\) is obtained by precomposing the original trace with compactly supported pushforward from \(Z'\). The same proof gives restriction to a smaller \(Z\).
 
 Finally, the pointed quotients, the relative Douady spaces and the action groupoids all commute with base change. The factorization in \Cref{lem:cancel} is preserved by its uniqueness. Base change for pushforward with proper supports in~\eqref{eq:descent} and for the relative virtual class in~\eqref{eq:virtualtrace} proves the remaining assertion.
 \end{proof}
@@ -936,9 +978,9 @@ For a family over a finite simplicial complex \(B\), construct~\eqref{eq:reduced
 \]
 This defines the coefficient of \(q^n\). Compactly supported cohomology is the colimit over such neighborhoods under extension by zero. The same lemma shows compatibility with both types of transition map in \(G_d^{2d}\). For each fixed compact support the coefficient vanishes below the common lower bound in \Cref{lem:compact}. Thus the values are Laurent series.
 
-Suppose now the target is proper over \(B\). Then \(Y\to Z\) is proper, so we may pull the given class back to \(Y\) and restrict it along \(i\) to recover it. The factorization of \(u\) in \Cref{lem:cancel} lets us evaluate~\eqref{eq:reducedtrace} using the signed section on \(A_0\). This section comes from degree zero of~\eqref{eq:nerve}. By the atlas trace in~\eqref{eq:descent} and~\eqref{eq:etaletrace}, we get the sum of ordinary virtual integrals on \(D_{\bn}\) with signs \((-1)^h\). The test class pulls back from the curve of the distinguished subscheme alone.
+Suppose now the target is proper over \(B\). Then \(Y\to Z\) is proper, so we may pull the given class back to \(Y\) and restrict it along \(i\) to recover it. The factorization of \(u\) in \Cref{lem:cancel} lets us evaluate~\eqref{eq:reducedtrace} using the signed section on \(A_0\). This section comes from degree zero of~\eqref{eq:nerve}. By the trace for the atlas \(D_0\to\mathfrak D\) in~\eqref{eq:descent} and~\eqref{eq:etaletrace}, we get the sum of ordinary virtual integrals on \(D_{\bn}\) with signs \((-1)^h\). The class \(\alpha\) on the cycle space pulls back via the map \((C_0,\ldots,C_h)\mapsto\xi(C_0)\).
 
-For a projective family over a connected base, denote the single ideal integral with test \(\alpha\) by \(P_n(\alpha)\) and the point integral of length \(j\) on a fiber by \(b_j\), with \(b_0=1\). Point schemes form a proper space of relative virtual dimension zero. Pushing the virtual class to the base gives a class in \(H^0(B)\), constant with value \(b_j\) by fiberwise base change. External products and pullback along the base diagonal therefore give \(P_{n_0}(\alpha)\prod_{j=1}^h b_{n_j}\) for the integral on \(D_{\bn}\). Summing over~\eqref{eq:labels} and using~\eqref{eq:inverse} gives
+For a projective family over a connected base, let \(P_n(\alpha)\) be the virtual integral of the pullback of \(\alpha\) to the moduli space of ideal sheaves \(\cI_C\) with \(\chi(\cO_C)=n\). Write \(b_j\) for the degree of the virtual class of the Hilbert scheme of \(j\) points on a fiber, with \(b_0=1\). The relative Hilbert scheme of points is proper of relative virtual dimension zero. Pushing the virtual class to the base gives a class in \(H^0(B)\), constant with value \(b_j\) by fiberwise base change. External products and pullback along the base diagonal therefore give \(P_{n_0}(\alpha)\prod_{j=1}^h b_{n_j}\) for the integral on \(D_{\bn}\). Summing over~\eqref{eq:labels} and using~\eqref{eq:inverse} gives
 \begin{equation}\label{eq:propervalue}
  \DF(\alpha)=
  \left(\sum_n P_n(\alpha)q^n\right)
@@ -952,7 +994,7 @@ For \(\alpha=\alpha(X,\beta,\bgn)\), \Cref{lem:insertions} identifies the numera
 
 It remains to compare \(\GF\) and \(\DF\) on the image of \(G_d^{2d,\sfF}\). We first express their values on a generator in terms of the two equivariant parameters of local curve theory. We then restrict to the diagonal circle used in~\eqref{eq:generators}.
 
-The finite Borel approximations below have as bases projective spaces and their products. To view these families in the cycle groups, take a triangulation real analytic on each simplex as in~\cite[\S 3.1]{Pardon}. Complexifying the simplices gives analytic base changes, and the real realization maps homeomorphically to the base. By \Cref{lem:naturality} and the base change property for stable maps, we may compute the pairings on the original bases with their complex orientations.
+We use finite-dimensional approximations to the Borel construction over projective spaces and their products. To view these families in the cycle groups, take a triangulation real analytic on each simplex as in~\cite[\S 3.1]{Pardon}. Complexifying the simplices gives analytic base changes, and the real realization maps homeomorphically to the base. By \Cref{lem:naturality} and the base change property for stable maps, we may compute the pairings on the original bases with their complex orientations.
 
 \subsection{Representatives of the generators}
 
@@ -964,7 +1006,7 @@ We use \(E\) for the total space and identify \(C\) with the zero section. Let \
 
 Intersect a cycle with a fiber of \(E\), project the resulting zero-cycle onto the \(i\)-th summand and take the \(r\)-th elementary symmetric function after trivializing that fiber. This is a function on \(Z(E,m)\) of weight \(r\) for the \(i\)-th factor. Finitely many such functions have common zero set \(\{m[C]\}\). Indeed as the fiber varies the symmetric functions are sections of \(L_i^{\otimes r}\), \(1\le r\le m\), by holomorphic variation of the slices. Choose enough points that evaluation is injective on each of these finitely many spaces of sections. Vanishing of all the coefficients forces both coordinates of every point of every slice to vanish.
 
-Choose \(h_i\) functions for summand \(i\) in this construction, allowing repetitions so that \(N=h_1+h_2-mk\ge0\). On the finite Borel spaces over \(\PP^a\times\PP^b\) the functions define sections of the associated weight line bundles. Pull back the Thom class of the zero section by each function, divide by its weight \(r\), and take the product \(\Theta\). Its support is the section \(m[C]\) and on that section its value is
+Choose \(h_i\) functions for summand \(i\) in this construction, allowing repetitions so that \(N=h_1+h_2-mk\ge0\). In the Borel construction over \(\PP^a\times\PP^b\) the functions define sections of the associated weight line bundles. Pull back the Thom class of the zero section by each function, divide by its weight \(r\), and take the product \(\Theta\). Its support is the section \(m[C]\) and on that section its value is
 \begin{equation}\label{eq:testvalue}
  w=t_1^{h_1}t_2^{h_2}.
 \end{equation}
@@ -972,22 +1014,22 @@ Here \(t_i\) is the first Chern class of the associated weight-one bundle. Use t
 
 \subsection{Localization in the projective bundle}
 
-Embed \(E\) into \(\overline E=\PP(\cO_C\oplus E)\), with projective spaces parametrizing lines. Extend \(\Theta\) by zero to the space of cycles of class \(m[C]\) in \(\overline E\). We may compute on \(\overline E\) by open functoriality of \(\GF\) and \Cref{lem:naturality}. Before integration over the base, each coefficient in either theory belongs to
+Embed \(E\) into \(\overline E=\PP(\cO_C\oplus E)\), with projective spaces parametrizing lines. Extend \(\Theta\) by zero to the space of cycles of class \(m[C]\) in \(\overline E\). We may compute on \(\overline E\) by compatibility of \(\GF\) with open embeddings and by \Cref{lem:naturality}. Before integration over the base, each coefficient in either theory belongs to
 \[
  \Q[t_1,t_2]_N ,
 \]
-the homogeneous polynomials of degree \(N\). This follows from the degree of the test and the virtual dimension \(mk\) in the projective family, using~\eqref{eq:propervalue} for the reduction. Taking \(a,b\ge N\) already detects every such polynomial. Higher approximations restrict to these by base change.
+the homogeneous polynomials of degree \(N\). This follows from the degree of \(\Theta\) and the virtual dimension \(mk\) in the projective family, using~\eqref{eq:propervalue} for the reduction. Taking \(a,b\ge N\) already detects every such polynomial. Higher approximations restrict to these by base change.
 
 Let \(Z'_{\GW}(E;m)\) denote the disconnected local Gromov--Witten series with no contracted connected components, and let \(Z_{\DT}(E;m)\) be the local ideal sheaf series. These are the equivariant residues of~\cite[\S 2.1]{BP} and~\cite[Definition~1]{OP}. Set \(Z'_{\DT}(E;m)=Z_{\DT}(E;m)/Z_{\DT}(E;0)\).
 
 \begin{lemma}\label{lem:localization}
-The two equivariant pushforwards with test \(\Theta\) on the projective bundle are \(w Z'_{\GW}(E;m)\) and \(w Z'_{\DT}(E;m)\), respectively.
+The two equivariant pushforwards on the projective bundle with insertion \(\Theta\) are \(w Z'_{\GW}(E;m)\) and \(w Z'_{\DT}(E;m)\), respectively.
 \end{lemma}
 
 \begin{proof}
-Apply virtual localization~\cite[(1), \S 3 and Appendices A--C]{GP}. The stable map spaces admit the equivariant embeddings of~\cite[Appendix A]{GP}. On the ideal side we use the equivariant Hilbert embedding and the equivariant trace-free complex. Disconnected maps can be treated by taking products for ordered components and then finite permutation quotients. The cycle class of the localization formula pairs with our equivariant cohomology test. Equivalently, for each coefficient one can restrict to general one-parameter subgroups separating the weights of a projective embedding and avoiding the finitely many nonzero normal weight kernels. The fixed loci and moving summands are then the same, giving the identity over \(\Q(t_1,t_2)\).
+Apply virtual localization~\cite[(1), \S 3 and Appendices A--C]{GP}. The stable map spaces admit the equivariant embeddings of~\cite[Appendix A]{GP}. On the ideal side we use the equivariant Hilbert embedding and the equivariant trace-free complex. Disconnected maps can be treated by taking products for ordered components and then finite permutation quotients. Pair the cycle class of the localization formula with the equivariant cohomology class \(\Theta\). Equivalently, for each coefficient one can restrict to general one-parameter subgroups separating the weights of a projective embedding and avoiding the finitely many nonzero normal weight kernels. The fixed loci and moving summands are then the same, giving the identity over \(\Q(t_1,t_2)\).
 
-The test leaves only the fixed loci with image cycle \(m[C]\). Every contracted component of a stable map is connected through its domain to a nonconstant component. Its image also lies on \(C\). Thus the full contribution is the local stable map residue times~\eqref{eq:testvalue}.
+Since \(\Theta\) is supported on \(m[C]\), only the fixed loci with that image cycle contribute. Every contracted component of a stable map is connected through its domain to a nonconstant component. Its image also lies on \(C\). Thus the full contribution is the local stable map residue times~\eqref{eq:testvalue}.
 
 For an ideal sheaf, a fixed finite support is a set of fixed points. In \(E\) these lie on \(C\), but there can also be points on \(\PP(E)\) at infinity. A fixed subscheme with cycle \(m[C]\) therefore splits uniquely into the part supported on \(C\), including all zero-dimensional structure there, and a point scheme at infinity. The splitting holds in families on the fixed locus, by deleting each of the disjoint closed supports in turn. It is inverted by disjoint union. The obstruction theory splits by \Cref{prop:pot}. Its fixed part gives the exterior product of virtual classes, and the moving part gives the product of virtual normal Euler classes.
 
@@ -1004,9 +1046,30 @@ As \(B_\infty(0)=1\), division cancels this factor and gives the second assertio
 
 The local curve calculation of Okounkov and Pandharipande used in \Cref{sec:diagonal} requires relative ideal sheaves, their equivariant obstruction theory and gluing laws at separating and nonseparating nodes~\cite[\S\S 1.2--1.3]{OP}. We explain how the degeneration formulas give these laws. The relative divisors are fibers over distinct smooth marked points of the base curve.
 
-Start with a semistable degeneration of the marked curve, with local equation \(xy=t\) at its nodes and disjoint marked sections away from them. Projectivize the sum of the trivial bundle and the two line bundles throughout the family. For a separating node take two components meeting in one point. For a nonseparating gluing in genus \(g\ge1\), take a component of genus \(g-1\) and two rational components with dual graph a triangle. There are three distinct double surfaces and no triple intersection. Such families are obtained by adding auxiliary marks for stability and smoothing the nodes simultaneously, using independence of the smoothing parameters. Prescribed multidegrees of the line bundles are realized by signed sums of smooth points on each component extended to sections. Smooth curves with line bundles of the given degrees vary in connected families, and the same virtual pullback to fibers gives deformation invariance.
+Start with a semistable degeneration of the marked curve, with local equation \(xy=t\) at its nodes and disjoint marked sections away from them. Projectivize the sum of the trivial bundle and the two line bundles throughout the family. For a separating node take two components meeting in one point. For a nonseparating gluing in genus \(g\ge1\), take a component of genus \(g-1\) and two rational components with dual graph a triangle. In the central fiber of the projective bundle, the three pairwise intersections are disjoint surfaces. The two dual graphs are shown in \Cref{fig:gluing}. Such families are obtained by adding auxiliary marks for stability and smoothing the nodes simultaneously, using independence of the smoothing parameters. Prescribed multidegrees of the line bundles are realized by signed sums of smooth points on each component extended to sections. Smooth curves with line bundles of the given degrees vary in connected families, and the same virtual pullback to fibers gives deformation invariance.
 
-For a single double surface use the expanded targets and relative obstruction theory of Li and Wu~\cite[Theorems~4.14, 4.15, 5.27 and 6.6]{LW}. With additional relative fibers and several nodes, use Maulik and Ranganathan~\cite[\S 6.1 and Theorems~6.3.1, 6.4.1, 7.2.1 and 8.2.2]{MRsplit}. These give properness for the projective targets with fixed numerical data, the relative obstruction theory, specialization to fibers, decomposition of the central class, and intersection along the boundary diagonals. On each component all the double surfaces and marked fibers are mutually disjoint. The expansions consist of independent chains of projective line bundles along these surfaces, as for a smooth pair~\cite[Proposition~5.1.1 and \S 6.7.1]{MRlog}. Each gluing surface has empty boundary, so the Hilbert scheme on the edge is the ordinary Hilbert scheme of points and the diagonal is the ordinary diagonal.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,line width=.5pt,
+  component/.style={draw,circle,inner sep=1.2pt,minimum size=7mm,outer sep=0pt}]
+  \node[component] (left)  at (0,.73) {\(g_1\)};
+  \node[component] (right) at (2.4,.73) {\(g_2\)};
+  \draw (left) -- (right);
+  \node at (1.2,-.86) {(a) Separating, \(g_1+g_2=g\)};
+  \node[component] (base) at (6.4,0) {\(g-1\)};
+  \node[component] (r1) at (5.25,1.55) {\(0\)};
+  \node[component] (r2) at (7.55,1.55) {\(0\)};
+  \draw (base) -- (r1) -- (r2) -- (base);
+  \draw[-{Stealth[length=2mm]}] (8.5,.73) -- (10,.73);
+  \node[component] (paired) at (11.7,0) {\(g-1\)};
+  \draw (paired.135) .. controls +(-1.8,1.9) and +(1.8,1.9) .. (paired.45);
+  \node at (9,-.86) {(b) Nonseparating, \(g\ge 1\)};
+\end{tikzpicture}
+\caption{Dual graphs of the degenerations, with vertices labeled by genus. In (b) the two rational components contribute identity operators. The loop on the right records the resulting pairing of the two relative ends of the genus \(g-1\) component.}
+\label{fig:gluing}
+\end{figure}
+
+When two components meet along a single surface, use the expanded targets and relative obstruction theory of Li and Wu~\cite[Theorems~4.14, 4.15, 5.27 and 6.6]{LW}. With additional relative fibers and several nodes, use Maulik and Ranganathan~\cite[\S 6.1 and Theorems~6.3.1, 6.4.1, 7.2.1 and 8.2.2]{MRsplit}. These give properness for the projective targets with fixed numerical data, the relative obstruction theory, specialization to fibers, decomposition of the central class, and intersection along the boundary diagonals. On each component the gluing surfaces and marked fibers are pairwise disjoint. The expansions consist of independent chains of projective line bundles along these surfaces, as for a smooth pair~\cite[Proposition~5.1.1 and \S 6.7.1]{MRlog}. Each gluing surface has empty boundary, so the Hilbert scheme on the edge is the ordinary Hilbert scheme of points and the diagonal is the ordinary diagonal.
 
 In local coordinates for an expansion with \(l_e\) inserted levels at node \(e\), the parameters satisfy
 \[
@@ -1037,7 +1100,7 @@ as in~\cite[(5)]{OP}. If there are \(s\) cuts, the sequences for the structure s
 \]
 Thus \(n-m(1-g)\) is additive. At degree zero the boundary length is zero and the pairing is one, so the degree-zero series multiply. After division and the indicated shift in \(q\), one cut gives the separating formula of~\cite[\S 1.3]{OP}.
 
-For the triangle let both line bundles have degree zero on the rational components and put all marked fibers on the genus \(g-1\) component. Each rational component contributes the identity operator of~\cite[Lemma~4]{OP}. Its proof uses only idempotence from the separating formula and invertibility of the constant term. Contracting these two identities leaves precisely the pairing of the two relative ends of the genus \(g-1\) component. This gives the nonseparating formula of~\cite[\S 1.3]{OP}.
+In the triangle of \Cref{fig:gluing}, let both line bundles have degree zero on the rational components and put all marked fibers on the genus \(g-1\) component. Each rational component contributes the identity operator of~\cite[Lemma~4]{OP}. Its proof uses only idempotence from the separating formula and invertibility of the constant term. Contracting these two identities leaves precisely the pairing of the two relative ends of the genus \(g-1\) component. This gives the nonseparating formula of~\cite[\S 1.3]{OP}.
 
 \subsection{The local correspondence and restriction to the diagonal}\label{sec:diagonal}
 
@@ -1058,7 +1121,7 @@ For the image \(x=\iota(x_{g,m,k})\) of any generator in~\eqref{eq:generators}, 
 \end{lemma}
 
 \begin{proof}
-Multiply~\eqref{eq:local} by \(w\) from~\eqref{eq:testvalue}. By \Cref{lem:localization} the coefficients of \(w Z'_{\DT}(E;m)\) at \(q=0\) and of \(w Z'_{\GW}(E;m)\) at \(u=0\) are all in the same finite-dimensional space \(\Q[t_1,t_2]_N\). To pass from one expansion to the other, let \(R(t_1,t_2,q)\) be the rational function for the tested ideal sheaf series. Choose \(N+1\) rational pairs \((a_j,b_j)\) with \(b_j\ne0\) and distinct ratios \(a_j/b_j\). Choose them off the zero sets of the first nonzero coefficients of the denominator of \(R\) at both \(q=0\) and \(q=-1\). Then evaluation commutes with both expansions.
+Multiply~\eqref{eq:local} by \(w\) from~\eqref{eq:testvalue}. By \Cref{lem:localization} the coefficients of \(w Z'_{\DT}(E;m)\) at \(q=0\) and of \(w Z'_{\GW}(E;m)\) at \(u=0\) are all in the same finite-dimensional space \(\Q[t_1,t_2]_N\). To pass from one expansion to the other, let \(R(t_1,t_2,q)\) be the rational function whose expansion at \(q=0\) is \(w Z'_{\DT}(E;m)\). Choose \(N+1\) rational pairs \((a_j,b_j)\) with \(b_j\ne0\) and distinct ratios \(a_j/b_j\). Choose them off the zero sets of the first nonzero coefficients of the denominator of \(R\) at both \(q=0\) and \(q=-1\). Then evaluation commutes with both expansions.
 
 The evaluation matrix on homogeneous polynomials of degree \(N\) is invertible by the Vandermonde formula. Interpolating the \(N+1\) rational functions \(R(a_j,b_j,q)\) gives
 \[
@@ -1079,7 +1142,7 @@ now applies coefficientwise to both expansions. At \(q=0\) it gives \(\DF(x)\), 
 \begin{proof}
 By multilinearity and the virtual dimension formula we may take the insertions homogeneous with \(\sum_j(|\gamma_j|-2)=2d\). By \Cref{prop:move} their class is the image of a class in \(G_d^{2d,\sfF}\). Pardon's generation theorem~\cite[Theorem~6.13]{Pardon} expresses this lift as a finite rational linear combination of products of the generators~\eqref{eq:generators}. Keeping the Chern number \(d\) part, we have \(\sum_i m_i k_i=d\) in each product.
 
-For such a product take the disjoint union of the local curve families pulled back to the product of their bases \(\PP^{N_i}\), with the exterior product of the tests. Embed each family in its projective bundle and extend the tests by zero. On the disjoint union of these projective bundles, a subscheme is uniquely a tuple of subschemes on the separate targets. Euler characteristics add and virtual classes multiply by \Cref{prop:pot}. Thus both the numerator and the degree-zero denominator in~\eqref{eq:propervalue} multiply. It follows that \(\DF\) on this product is the product of the individual values. The same holds for \(\GF\) by disjoint union of stable maps. The empty product gives one in both theories.
+For such a product take the disjoint union of the local curve families pulled back to the product of their bases \(\PP^{N_i}\), with the exterior product of the corresponding classes \(\Theta_i\). Embed each family in its projective bundle and extend these classes by zero. On the disjoint union of these projective bundles, a subscheme is uniquely a tuple of subschemes on the separate targets. Euler characteristics add and virtual classes multiply by \Cref{prop:pot}. Thus both the numerator and the degree-zero denominator in~\eqref{eq:propervalue} multiply. It follows that \(\DF\) on this product is the product of the individual values. The same holds for \(\GF\) by disjoint union of stable maps. The empty product gives one in both theories.
 
 By \Cref{lem:specialize} each product gives a rational function in \(q\) with the required change of variables of weight \(d\). This property is preserved by rational linear combinations of the same weight. Finally \Cref{lem:insertions} and \Cref{prop:reduced} identify the two values on \(\alpha(X,\beta,\bgn)\) with the partition functions of the theorem.
 \end{proof}
