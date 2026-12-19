@@ -1,8 +1,4 @@
-# The primary MNOP correspondence for smooth projective threefolds
-
-Qiyuan (Alex) Gu
-
-[Paper](paper/mnop.pdf) · [LaTeX source](paper/mnop.tex) · [Zenodo](https://doi.org/10.5281/zenodo.25256105)
+# The Gromov–Witten/Donaldson–Thomas correspondence for primary insertions on smooth projective threefolds
 
 A stable map and a one-dimensional subscheme both determine a curve with multiplicities. The primary MNOP correspondence identifies their counting series after removing the contribution of zero-dimensional subschemes and changing variables.
 

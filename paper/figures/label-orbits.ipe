@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Ipe 7.2.29">
+<info title="Label orbits" author="Qiyuan Gu"/>
+<preamble>\usepackage{amsmath,amssymb}\usepackage[T1]{fontenc}\usepackage{lmodern}</preamble>
+<ipestyle name="label-orbits">
+<layout paper="307.2 63.8" origin="-6.6 -8.2" frame="307.2 63.8" crop="no"/>
+<textsize name="small" value="\small"/>
+</ipestyle>
+<page>
+<layer name="orbits-at-x"/>
+<layer name="orbits-at-star"/>
+<layer name="tuples"/>
+<layer name="coefficients"/>
+<layer name="fibers"/>
+<view layers="orbits-at-x orbits-at-star tuples coefficients fibers" active="tuples"/>
+<path layer="orbits-at-x" stroke="black" pen="0.5" cap="0" join="0">
+61 49 m
+61 53 l
+171 53 l
+171 49 l
+</path>
+<path layer="orbits-at-x" stroke="black" pen="0.5" cap="0" join="0">
+201 49 m
+201 53 l
+311 53 l
+311 49 l
+</path>
+<path layer="orbits-at-star" stroke="black" pen="0.5" cap="0" join="0">
+61 31 m
+61 27 l
+107 27 l
+107 31 l
+</path>
+<path layer="orbits-at-star" stroke="black" pen="0.5" cap="0" join="0">
+125 31 m
+125 27 l
+171 27 l
+171 31 l
+</path>
+<path layer="orbits-at-star" stroke="black" pen="0.5" cap="0" join="0">
+201 31 m
+201 27 l
+247 27 l
+247 31 l
+</path>
+<path layer="orbits-at-star" stroke="black" pen="0.5" cap="0" join="0">
+265 31 m
+265 27 l
+311 27 l
+311 31 l
+</path>
+<text layer="tuples" transformations="translations" pos="84 40" stroke="black" type="label" halign="center" valign="center" size="small" style="math">(2)</text>
+<text layer="tuples" transformations="translations" pos="148 40" stroke="black" type="label" halign="center" valign="center" size="small" style="math">(0,2)</text>
+<text layer="tuples" transformations="translations" pos="224 40" stroke="black" type="label" halign="center" valign="center" size="small" style="math">(1,1)</text>
+<text layer="tuples" transformations="translations" pos="288 40" stroke="black" type="label" halign="center" valign="center" size="small" style="math">(0,1,1)</text>
+<text layer="coefficients" transformations="translations" pos="116 66" stroke="black" type="label" halign="center" valign="center" size="small" style="math">1-1=0</text>
+<text layer="coefficients" transformations="translations" pos="256 66" stroke="black" type="label" halign="center" valign="center" size="small" style="math">-1+1=0</text>
+<text layer="coefficients" transformations="translations" pos="84 14" stroke="black" type="label" halign="center" valign="center" size="small" style="math">+1</text>
+<text layer="coefficients" transformations="translations" pos="148 14" stroke="black" type="label" halign="center" valign="center" size="small" style="math">-1</text>
+<text layer="coefficients" transformations="translations" pos="224 14" stroke="black" type="label" halign="center" valign="center" size="small" style="math">-1</text>
+<text layer="coefficients" transformations="translations" pos="288 14" stroke="black" type="label" halign="center" valign="center" size="small" style="math">+1</text>
+<text layer="fibers" transformations="translations" pos="25 62" stroke="black" type="label" halign="center" valign="center" size="small" style="math">y=2[x]</text>
+<text layer="fibers" transformations="translations" pos="25 18" stroke="black" type="label" halign="center" valign="center" size="small" style="math">y=2[\ast]</text>
+</page>
+</ipe>
